@@ -26,7 +26,7 @@ for symbol in ["MU", "SNDK", "NVDA"]:
     print(symbol, Company(symbol).get_filings(form=["10-Q", "10-K", "8-K"]).head(5))
 PY
     ;;
-  radar) cd radar; ../radar-env/bin/python -m trendradar ;;
+  radar) cd radar; AI_ANALYSIS_ENABLED=false AI_TRANSLATION_ENABLED=false ../radar-env/bin/python -m trendradar ;;
   last30days) FROM_BROWSER=off python3.12 last30days/skills/last30days/scripts/last30days.py 'Micron DRAM NAND HBM' --auto-resolve --emit=compact ;;
   agents) exec agents/node_modules/.bin/tradingagents ;;
   cn) cd cn; exec .venv/bin/uvicorn app.main:app --host 127.0.0.1 ;;

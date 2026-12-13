@@ -4,6 +4,7 @@ cd "$(dirname "$0")"
 base="$PWD/.tools"
 mkdir -p "$base"
 export UV_CACHE_DIR="$base/cache"
+export UV_PYTHON_INSTALL_DIR="$base/python"
 export npm_config_cache="$base/npm-cache"
 
 checkout() {
@@ -46,9 +47,9 @@ case "${1:-all}" in
     uv venv --allow-existing --python 3.11 .venv
     uv pip install --python .venv/bin/python -e .
     cd frontend
-    npm install
+    npm ci --registry=https://registry.npmjs.org --replace-registry-host=always --legacy-peer-deps
     ;;
-  agents) npm install --prefix "$base/agents" @tauric/tradingagents ;;
+  agents) npm install --prefix "$base/agents" @tauric/tradingagents@1.0.2 ;;
   last30days)
     checkout last30days mvanhorn/last30days-skill f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7
     python3.12 "$base/last30days/skills/last30days/scripts/last30days.py" --preflight
